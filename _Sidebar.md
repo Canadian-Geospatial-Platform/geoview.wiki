@@ -1,1 +1,1 @@
-[Contributing Guide](https://github.com/Canadian-Geospatial-Platform/GeoView/wiki/contributedGuideline)
+[Contributing Guide](https://github.com/Canadian-Geospatial-Platform/GeoView/wiki/contributingGuideline)
