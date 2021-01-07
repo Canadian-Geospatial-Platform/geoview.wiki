@@ -1,0 +1,93 @@
+Contributing Guideline
+
+This guide is intended for JavaScript developers who are interested in contributing to the Canadian Geospatial Platform Viewer code base. You should be comfortable with the source control tool named Git, have an account on [GitHub](https://github.com), and possess some basic experience with npm and node.
+
+### Tools
+Below is a list of the software you'll need to download and install before continuing:
+
+* A source code editor. We use [Visual Studio Code](https://code.visualstudio.com/) with these extension (Prettier, ESLint and Better Comment), but feel free to use one you're most comfortable with.
+* [Git](https://git-scm.com/downloads)
+>A version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
+* [Node.js](https://nodejs.org/en/) v12.13.0+ supported, v15.5.1 current
+>Node.js® is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, npm, is the largest ecosystem of open source libraries in the world.
+
+### Commits
+Commit message format
+Each commit message consists of a header and a footer. The header has a special format that includes a type, scope and subject:
+```
+<type>(<scope>): <subject>
+<footer>
+```
+Any line of the commit message cannot be longer 100 characters. This allows the message to be easier to read on github as well as in various git tools.
+
+__Type__
+Must be one of the following:
+
+* __feat__: A new feature
+* __fix__: A bug fix
+* __docs__: Documentation only changes
+* __style__: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
+* __refactor__: A code change that neither fixes a bug or adds a feature
+* __perf__: A code change that improves performance
+* __test__: Adding missing tests
+* __chore__: Changes to the build process or auxiliary tools and libraries such as documentation generation
+
+__Scope__
+The scope could be anything specifying place of the commit change. For example UI, geoSearch, plugin, API, etc...
+
+__Subject__
+The subject contains succinct description of the change.
+
+__Footer__
+The footer is the place to reference GitHub issues that this commit Closes (e.g. Closes #11).
+
+### Translations
+The viewer can support multiple languages. We currently support both English and French. Use this guide to understand how to add, remove, or change language translations as well as how to use these translations in your code.
+
+We use the [i18next](https://www.i18next.com/) localization library.
+
+__Translations files__
+The translations file is located in /public/locales/_language_/translation.json. This file contains the translations for the specified language (en-CA or fr-CA)for every viewer component. The file structure is a JSON object with a translation key and a value.
+
+Translation key is string identifier that we'll use later in this guide to tell the translation service to fetch this particular translation. It contains no spaces or special characters. We can create nested object to organize translations into groupings.
+
+Here is a sample translation for en-CA:
+```json
+{
+    "mapnav": {
+        "fullscreen": "Full Screen",
+        "home": "Home",
+        "zoomIn": "Zoom in",
+        "zoomOut": "zoom out"
+    },
+    "mapctrl": {
+        "mouseposition": {
+            "east": "E",
+            "west": "W",
+            "north": "N",
+            "south": "S"
+        }
+    }
+}
+```
+
+Each files needs to have the same key hierarchy to make sure translation is applied properly.
+
+__Updating a language__
+Find the line in /public/locales/_language_/translation.json that contains the translation you want to change and make the modifications needed for each languages.
+
+__Using translations__
+You should refer to the [i18next](https://www.i18next.com/) localization library documentation for a complete guide. Here we'll go through the most useful use cases:
+
+* Import the useTranslation to your file ```import { useTranslation } from 'react-i18next';```
+* Create the translation object ```const { t } = useTranslation();```
+* Call the object with the proper key
+     * Directly inside JavaScript
+     ```
+        const myValue = t('mapctrl.mouseposition.north')
+     ```
+     * Inside HTML object
+     ```html
+        <ButtonGroup orientation="vertical" aria-label={t('mapnav.ariaNavbar')} variant="contained">
+     ```
+This object will return the appropriate language as selected by the user.
