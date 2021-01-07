@@ -1,5 +1,3 @@
-Contributing Guideline
-
 This guide is intended for JavaScript developers who are interested in contributing to the Canadian Geospatial Platform Viewer code base. You should be comfortable with the source control tool named Git, have an account on [GitHub](https://github.com), and possess some basic experience with npm and node.
 
 ### Tools
