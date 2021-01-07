@@ -1,6 +1,6 @@
 This guide is intended for JavaScript developers who are interested in contributing to the Canadian Geospatial Platform Viewer code base. You should be comfortable with the source control tool named Git, have an account on [GitHub](https://github.com), and possess some basic experience with npm and node.
 
-### Tools
+## Tools
 Below is a list of the software you'll need to download and install before continuing:
 
 * A source code editor. We use [Visual Studio Code](https://code.visualstudio.com/) with these extension (Prettier, ESLint and Better Comment), but feel free to use one you're most comfortable with.
@@ -9,10 +9,58 @@ Below is a list of the software you'll need to download and install before conti
 * [Node.js](https://nodejs.org/en/) v12.13.0+ supported, v15.5.1 current
 >Node.js® is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, npm, is the largest ecosystem of open source libraries in the world.
 
-### Commits
+## Local Setup
+Let's fork the GeoView repo and setup a working local copy.
+
+#### Fork the project
+Login to your https://github.com account and navigate to https://github.com/Canadian-Geospatial-Platform/GeoView. On this page click on the "Fork" button near the top right corner and follow the on screen prompts to have your own copy of GeoView.
+
+#### Setup forked repository
+Now that you have a forked copy of the repo, it is time to set it up on your local machine. Run the following commands in terminal, git bash, or wherever Git and Node are available:
+
+__Clone the forked repo__
+
+```
+git clone git@github.com:[GITHUB USERNAME]/fgpv-vpgf.git LOCAL/REPO/PATH
+cd LOCAL/REPO/PATH
+```
+Replace [GITHUB USERNAME] with your github username and LOCAL/REPO/PATH to wherever you'd like to save a copy of the forked repo on your local system. Git will create this path for you if it does not exist.
+
+__Add remotes__
+```
+git remote add upstream https://github.com/Canadian-Geospatial-Platform/GeoView.git
+```
+
+To make sure you are properly setup, check if both remote are ok
+```
+git remote -v
+```
+You should see
+```
+origin  https://github.com/[GITHUB USERNAME]/GeoView (fetch)
+origin  https://github.com/[GITHUB USERNAME]/GeoView (push)
+upstream        https://github.com/Canadian-Geospatial-Platform/GeoView (fetch)
+upstream        https://github.com/Canadian-Geospatial-Platform/GeoView (push)
+```
+You'll be __pulling changes from upstream__, but __pushing to origin__.
+
+__Fetch origin + upstream branches & tags__
+```
+git fetch --all
+```
+
+__Checkout + npm install__
+```
+git checkout -b BRANCH upstream/UPSTREAM-BRANCH
+npm install
+```
+Replace BRANCH with the name you want to create locally and UPSTREAM-BRANCH to whatever branch/tag you'd like to start working with. It will be typically develop.
+
+
+## Commits
 Commit message format
 Each commit message consists of a header and a footer. The header has a special format that includes a type, scope and subject:
-```
+```html
 <type>(<scope>): <subject>
 <footer>
 ```
@@ -39,12 +87,13 @@ The subject contains succinct description of the change.
 __Footer__
 The footer is the place to reference GitHub issues that this commit Closes (e.g. Closes #11).
 
-### Translations
+## Translations
 The viewer can support multiple languages. We currently support both English and French. Use this guide to understand how to add, remove, or change language translations as well as how to use these translations in your code.
 
 We use the [i18next](https://www.i18next.com/) localization library.
 
 __Translations files__
+
 The translations file is located in /public/locales/_language_/translation.json. This file contains the translations for the specified language (en-CA or fr-CA)for every viewer component. The file structure is a JSON object with a translation key and a value.
 
 Translation key is string identifier that we'll use later in this guide to tell the translation service to fetch this particular translation. It contains no spaces or special characters. We can create nested object to organize translations into groupings.
@@ -72,9 +121,11 @@ Here is a sample translation for en-CA:
 Each files needs to have the same key hierarchy to make sure translation is applied properly.
 
 __Updating a language__
+
 Find the line in /public/locales/_language_/translation.json that contains the translation you want to change and make the modifications needed for each languages.
 
 __Using translations__
+
 You should refer to the [i18next](https://www.i18next.com/) localization library documentation for a complete guide. Here we'll go through the most useful use cases:
 
 * Import the useTranslation to your file ```import { useTranslation } from 'react-i18next';```
@@ -88,4 +139,4 @@ You should refer to the [i18next](https://www.i18next.com/) localization library
      ```html
         <ButtonGroup orientation="vertical" aria-label={t('mapnav.ariaNavbar')} variant="contained">
      ```
-This object will return the appropriate language as selected by the user.
+This object will return the appropriate key value for the language selected by the user.
