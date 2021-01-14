@@ -122,6 +122,55 @@ The subject contains succinct description of the change.
 __Footer__
 The footer is the place to reference GitHub issues that this commit Closes (e.g. Closes #11).
 
+## How to push to upstream
+We follow the fork and pull model which lets anyone fork an existing repository and push changes to their personal fork without requiring access be granted to the source repository. The changes must then be pulled into the source repository by the project maintainer.
+
+#### Create a branch
+First create a branch from upstream latest version. A best practice will be to use the issue number and description to name the branch e.g. `26-aws-amplify`
+```
+git fetch --all
+git checkout -b [issue#]-[DESCRIPTION] upstream/develop
+```
+
+#### Work on the created branch
+Make modification to your branch then commit your work as describe in the previous section. If you need to do new modification to the branch, unless it is something really new, try to amend to your existing commit. 
+```
+git add *
+git commit --amend
+```
+
+#### Ready to push to upstream
+When your work is ready to be pushed to upstream, make sure the latest version has been push to your origin then navigate to the **Pull requests** section of the repository and click create a new pull request. Make sure left branch is `base:develop` and right branch is `compare:[BRANCH NAME]` then click create pull request button.
+
+In the new window, make sure to link the issue you are working on and assign a reviewer. Once this is done, you can create the pull request
+
+#### Reviewable
+On the page, after few seconds, a Reviewable button will appear. You can click on it and it will open the tool we use to review the code. On Reviewable, the reviewer may ask for modifications or information. You will have to apply the changes and push back a new version to Reviewable. Once all modifications are done, reply to all the messages in Reviewable with __Done__. If we need precision do not hesitate to add comments to the message. When you are ready to push a new version...
+```
+git add *
+git ci --amend
+git push -f origin/[BRANCH NAME]
+```
+
+Reviewable will see a new commit has been push and will update with the new information. This process can be done in loop until everything is resolve. Then the reviewer will merge the **Pull Request** and the code will be available to all the other developers.
+
+#### Rebase and conflicts
+In Git, there are two main ways to integrate changes from one branch into another: the merge and the rebase. We use rebase instead of merge since it integrates new changes into one clean timeline.
+
+If you were working from an outdated version of the base branch, your commit history has diverged from the upstream base branch. When you rebase, you are updating your base branch to the latest commit, and then placing your commits on top of that. If you are in this case, you will need to do this prior of your Pull Request.
+```
+git fetch --all
+git rebase upstream/develop
+```
+
+You may have conflicts and this will abort the rebase. You will have to solve them before finishing it. To do so, resolve any conflicts. Make sure not to remove anything that may be needed, in doubt, ask a question. Once this is done...
+```
+git add *
+git rebase --continue
+```
+
+Your branch is now clean and you can proceed with the Pull Request.
+
 ## Translations
 The viewer can support multiple languages. We currently support both English and French. Use this guide to understand how to add, remove, or change language translations as well as how to use these translations in your code.
 
