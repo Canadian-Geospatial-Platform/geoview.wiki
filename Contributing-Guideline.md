@@ -4,6 +4,9 @@ This guide is intended for JavaScript developers who are interested in contribut
 Below is a list of the software you'll need to download and install before continuing:
 
 * A source code editor. We use [Visual Studio Code](https://code.visualstudio.com/) with these extension (Prettier, ESLint and Better Comment), but feel free to use one you're most comfortable with.
+> 1. [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+> 2. [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+> 3. [Better Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments)
 * [Git](https://git-scm.com/downloads)
 >A version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
 * [Node.js](https://nodejs.org/en/) v12.13.0+ supported, v15.5.1 current
@@ -121,6 +124,27 @@ The subject contains succinct description of the change.
 
 __Footer__
 The footer is the place to reference GitHub issues that this commit Closes (e.g. Closes #11).
+
+## Style Guide
+For styling, we use ```eslint-config-airbnb``` based on the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript). Make sure you are doing the following:
+* Use camelCase for identifier names (variables and functions)
+* Use PascalCase for type names
+* Do not use "I" as a prefix for interface names
+* Do not export types/functions unless you need to share it across multiple components
+* All names start with a letter
+* Always put spaces around operators ( = + - * / ), and after colon:
+* Remove all trailing white spaces
+* Look for bad indentation
+* Carriage return are mandatory
+> * Before comments
+> * Before if condition
+> * After if condition
+> * Before properties
+> * Before classes
+> * Before functions
+
+The use of Prettier [Visual Studio Code](https://code.visualstudio.com/) extension let's you format automatically your code to remove most of the styling issue like white space and indentation.
+
 
 ## How to push to upstream
 We follow the fork and pull model which lets anyone fork an existing repository and push changes to their personal fork without requiring access be granted to the source repository. The changes must then be pulled into the source repository by the project maintainer.
