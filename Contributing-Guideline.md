@@ -1,4 +1,4 @@
-This guide is intended for JavaScript developers who are interested in contributing to the Canadian Geospatial Platform Viewer code base. You should be comfortable with the source control tool named Git, have an account on [GitHub](https://github.com), and possess some basic experience with npm and node.
+This guide is intended for JavaScript developers who are interested in contributing to the Canadian Geospatial Platform Viewer code base. You should be comfortable with the source control tool named Git, have an account on [GitHub](https://github.com), and possess some basic experience with npm, node and Rush.
 
 ## Tools
 Below is a list of the software you'll need to download and install before continuing:
@@ -9,7 +9,7 @@ Below is a list of the software you'll need to download and install before conti
 > 3. [Better Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments)
 * [Git](https://git-scm.com/downloads)
 >A version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
-* [Node.js](https://nodejs.org/en/) v12.13.0+ supported, v15.5.1 current
+* [Node.js](https://nodejs.org/en/) v16.15.0+ supported.
 >Node.js® is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, npm, is the largest ecosystem of open source libraries in the world.
 
 ## Local Setup
@@ -24,7 +24,7 @@ Now that you have a forked copy of the repo, it is time to set it up on your loc
 __Clone the forked repo__
 
 ```
-git clone git@github.com:[GITHUB USERNAME]/fgpv-vpgf.git LOCAL/REPO/PATH
+git clone git@github.com:[GITHUB USERNAME]/GeoView.git LOCAL/REPO/PATH
 cd LOCAL/REPO/PATH
 ```
 Replace [GITHUB USERNAME] with your github username and LOCAL/REPO/PATH to wherever you'd like to save a copy of the forked repo on your local system. Git will create this path for you if it does not exist.
@@ -52,18 +52,19 @@ __Fetch origin + upstream branches & tags__
 git fetch --all
 ```
 
-__Checkout + npm install__
+__Checkout + install__
 ```
+npm install -g @microsoft/rush
 git checkout -b BRANCH upstream/UPSTREAM-BRANCH
-npm install
+rush update
 ```
-Replace BRANCH with the name you want to create locally and UPSTREAM-BRANCH to whatever branch/tag you'd like to start working with. It will be typically develop.
+Replace BRANCH with the name you want to create locally (i.e. __[issue#]-[DESCRIPTION]__) and UPSTREAM-BRANCH to whatever branch/tag you'd like to start working with. It will be typically develop.
 
 __Run locally__
 
 To run the modifications done to the code base do the following:
 ```
-npm run serve
+rush serve
 ```
 Open your browser then navigate to http://localhost:8080 to see the viewer in action.
 
@@ -125,6 +126,12 @@ The subject contains succinct description of the change.
 __Footer__
 The footer is the place to reference GitHub issues that this commit Closes (e.g. Closes #11).
 
+__Sample Commit__
+```
+fix(ui): Repair broken input box in footer component
+Closes #100 
+```
+
 ## Style Guide
 For styling, we use ```eslint-config-airbnb``` based on the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript). Make sure you are doing the following:
 * Use camelCase for identifier names (variables and functions)
@@ -145,7 +152,6 @@ For styling, we use ```eslint-config-airbnb``` based on the [Airbnb JavaScript S
 
 The use of Prettier [Visual Studio Code](https://code.visualstudio.com/) extension let's you format automatically your code to remove most of the styling issue like white space and indentation.
 
-
 ## How to push to upstream
 We follow the fork and pull model which lets anyone fork an existing repository and push changes to their personal fork without requiring access be granted to the source repository. The changes must then be pulled into the source repository by the project maintainer.
 
@@ -157,7 +163,7 @@ git checkout -b [issue#]-[DESCRIPTION] upstream/develop
 ```
 
 #### Work on the created branch
-Make modification to your branch then commit your work as describe in the previous section. If you need to do new modification to the branch, unless it is something really new, try to amend to your existing commit. 
+Make modification to your branch then commit your work as describe in the previous section. If you need to do new modification to the branch, unless it is something really new, __try to amend to your existing commit__. 
 ```
 git add *
 git commit --amend
@@ -166,7 +172,7 @@ git commit --amend
 #### Ready to push to upstream
 When your work is ready to be pushed to upstream, make sure the latest version has been push to your origin then navigate to the **Pull requests** section of the repository and click create a new pull request. Make sure left branch is `base:develop` and right branch is `compare:[BRANCH NAME]` then click create pull request button.
 
-In the new window, make sure to link the issue you are working on and assign a reviewer. Once this is done, you can create the pull request
+In the new window, make sure to __connect the issue__ you are working on and __assign a reviewer__. Once this is done, you can create the pull request
 
 #### Reviewable
 On the page, after few seconds, a Reviewable button will appear. You can click on it and it will open the tool we use to review the code. On Reviewable, the reviewer may ask for modifications or information. You will have to apply the changes and push back a new version to Reviewable. Once all modifications are done, reply to all the messages in Reviewable with __Done__. If we need precision do not hesitate to add comments to the message. When you are ready to push a new version...
