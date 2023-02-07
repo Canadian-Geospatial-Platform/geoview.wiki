@@ -15,6 +15,8 @@ Below is a list of the software you'll need to download and install before conti
 ## Local Setup
 Let's fork the GeoView repo and setup a working local copy.
 
+Note: Disabling cache in the network developer tool can cause issues with tile loading on the maps (see [Issue #850](https://github.com/Canadian-Geospatial-Platform/geoview/issues/850)). If you encounter issues, ensure that "disable cache" is unchecked.
+
 #### Fork the project
 Login to your https://github.com account and navigate to https://github.com/Canadian-Geospatial-Platform/geoview. On this page click on the "Fork" button near the top right corner and follow the on screen prompts to have your own copy of GeoView.
 
