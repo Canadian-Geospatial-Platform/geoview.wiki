@@ -9,3 +9,7 @@
 
 ### Asynchronous viewer behavior
 * __2023-10-20__ Loading layers onto the map is a highly asynchronous process. To prevent this complexity from falling into the hands of users, the viewer uses two mechanisms to signal to users that this loading phase is complete and that the map layers can be processed synchronously. The first is a callback routine called _**cgpv.init**_ and the other is an event (_**EVENT_NAMES.LAYER.EVENT_LAYER_ADDED**_) that the user can wait for using a listener.
+
+### Make MUI theme optional
+* __2024-01-09__ There are some cases that the user may want to use UI components as a standalone components (without using them in the map, or even where there is no map on the map). In these edge cases, we need to make the customized themes to be optional, since these themes are not provided in [Default MUI Theme Viewer](https://mui.com/material-ui/customization/default-theme/).
+For example, `theme.panel.background` needs to be changed to `theme.panel?.background` since there is no `panel` in default MUI palette. Please note we have added `?` after `panel`.
