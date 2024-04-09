@@ -1,5 +1,25 @@
 # Decisions log for GeoView project
 
+## Framework vs Application
+
+We can access layer  - class - like: cgpv.api.maps['mapWM1'].layer.geoviewLayers.esriFeatureLYR4.setVisible(false).
+
+We should have class event in abstract Geoview Layer to listen on ... visible, add, remove, opacity, ...... these events are listened in the layer-set/layerApi and propagate to UI React Components.
+
+If the layer is registered in the layer set, it will cascade events in store. If not, it will only be on layer on the map.
+
+# Steps
+UI store state action, call the Processor to do the action on class. Class emit event for layer set to catch. If layer registered, calls layerEventProcessor setterAction (store state is updated).
+
+UI -> setVisible(false) -> store action (setVisibe) -> LayerEventProcessor api.layers.... 
+
+Layer Class, layers function (ol set visiblility), emit event ... Now the action is effective on layer itself, state is not updated. The same way as if dev does it directly on the layer. Now we need to synch layer and store....
+
+Layer Set catch event (application level) - LayerEventProcessor setter action for store state to have the same value as UI. Both in synch updated.
+
+A dev can go to api.layers.... and if layer is registered, it will by synch with UI.
+
+
 
 ## Store - Zustand
 
