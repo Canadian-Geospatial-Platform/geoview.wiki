@@ -33,3 +33,7 @@ A dev can go to api.layers.... and if layer is registered, it will by synch with
 ### Make MUI theme optional
 * __2024-01-09__ There are some cases that the user may want to use UI components as a standalone components (without using them in the map, or even where there is no map on the map). In these edge cases, we need to make the customized themes to be optional, since these themes are not provided in [Default MUI Theme Viewer](https://mui.com/material-ui/customization/default-theme/).
 For example, `theme.panel.background` needs to be changed to `theme.panel?.background` since there is no `panel` in default theme viewer. Please note we have added `?` after `panel`.
+
+### UI
+* __2024-04-24__ There will be no question mark on AppBar component to access specific section of the guide. The AppBar reuse the mobile view from the footer and we do not want to complexify the component. Our main target are desktop and tablet so they can use the intuitive footer.
+* __2024-04-24__ There will be no full screen footer component go fullscreen function when viewer is already in full screen. The dual full screen creates many problems and height panel management is already very complex. 
