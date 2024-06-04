@@ -3,7 +3,7 @@ This guide is intended for JavaScript developers who are interested in contribut
 ## Tools
 Below is a list of the software you'll need to download and install before continuing:
 
-* A source code editor. We use [Visual Studio Code](https://code.visualstudio.com/) with these extension (Prettier, ESLint and Better Comment), but feel free to use one you're most comfortable with.
+* A source code editor. We use [Visual Studio Code](https://code.visualstudio.com/) with these extension (Prettier, ESLint and Better Comment, ...), but feel free to use one you're most comfortable with.
 > 1. [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 > 2. [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 > 3. [Better Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments)
