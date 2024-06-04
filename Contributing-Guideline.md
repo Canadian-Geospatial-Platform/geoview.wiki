@@ -10,7 +10,7 @@ Below is a list of the software you'll need to download and install before conti
 > 4. [Todo Tree](https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree)
 * [Git](https://git-scm.com/downloads)
 >A version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
-* [Node.js](https://nodejs.org/en/) v16.15.0+ supported.
+* [Node.js](https://nodejs.org/en/) v20.11.0+ supported.
 >Node.js® is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, npm, is the largest ecosystem of open source libraries in the world.
 
 ## Local Setup
