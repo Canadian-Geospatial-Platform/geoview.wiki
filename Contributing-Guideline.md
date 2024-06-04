@@ -169,7 +169,8 @@ git checkout -b [issue#]-[DESCRIPTION] upstream/develop
 Make modification to your branch then commit your work as describe in the previous section. If you need to do new modification to the branch, unless it is something really new, __try to amend to your existing commit__. 
 ```
 git add *
-git commit --amend
+git commit -m "[type](scope): description
+Closes#[issue]"
 ```
 
 #### Ready to push to upstream
@@ -181,7 +182,7 @@ In the new window, make sure to __connect the issue__ you are working on and __a
 On the page, after few seconds, a Reviewable button will appear. You can click on it and it will open the tool we use to review the code. On Reviewable, the reviewer may ask for modifications or information. You will have to apply the changes and push back a new version to Reviewable. Once all modifications are done, reply to all the messages in Reviewable with __Done__. If we need precision do not hesitate to add comments to the message. When you are ready to push a new version...
 ```
 git add *
-git ci --amend
+git commit -m "[description]"
 git push -f origin [BRANCH NAME]
 ```
 
