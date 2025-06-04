@@ -6,9 +6,15 @@ git fetch upstream
 ```
 
 ## 2. Checkout the develop branch and update it:
+Use if local develop branch already exists.
 ```
 git checkout develop
 git pull upstream develop
+```
+
+Use only if the branch does not exist locally.
+```
+git checkout -b develop upstream/develop
 ```
 
 ## 3. Create a new tag (replace vX.Y.Z with proper version):
