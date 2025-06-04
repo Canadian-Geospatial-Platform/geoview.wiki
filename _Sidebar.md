@@ -1,1 +1,2 @@
 [Contributing Guide](https://github.com/Canadian-Geospatial-Platform/GeoView/wiki/Contributing-Guideline)
+[Release Process](https://github.com/Canadian-Geospatial-Platform/geoview/wiki/Release-Process)
