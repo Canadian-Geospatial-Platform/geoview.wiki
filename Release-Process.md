@@ -1,0 +1,27 @@
+# Typical sequence to tag upstream develop branch for a new release:
+
+## 1. Fetch the latest changes from upstream:
+```
+git fetch upstream
+```
+
+## 2. Checkout the develop branch and update it:
+```
+git checkout develop
+git pull upstream develop
+```
+
+## 3. Create a new tag (replace vX.Y.Z with proper version):
+```
+git tag vX.Y.Z
+```
+
+## 4. Push the tag to the upstream remote:
+```
+git push upstream vX.Y.Z
+```
+
+### Summary:
+- Always tag from a clean, up-to-date develop branch.
+- Use semantic versioning for your tag name (e.g., v1.2.0).
+
