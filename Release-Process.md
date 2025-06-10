@@ -1,5 +1,7 @@
 # Typical sequence to tag upstream develop branch for a new release:
 
+__Make sure packages version number are updated__
+
 ## 1. Fetch the latest changes from upstream:
 ```
 git fetch upstream
