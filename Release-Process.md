@@ -1,6 +1,7 @@
 # Typical sequence to tag upstream develop branch for a new release:
 
 __Make sure packages version number are updated__
+__Make sure documentation has been updated (use CoPilot)__
 
 ## 1. Fetch the latest changes from upstream:
 ```
