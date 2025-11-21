@@ -71,6 +71,14 @@ rush serve
 ```
 Open your browser then navigate to http://localhost:8080 to see the viewer in action.
 
+## Git Configuration
+
+To prevent line ending issues, configure Git to disable automatic line ending conversion:
+
+```
+git config core.autocrlf false
+```
+
 ## Meta Documentation
 We are using [jsdoc](https://jsdoc.app/) notation for documenting the viewer library.
 
