@@ -8,6 +8,7 @@ Below is a list of the software you'll need to download and install before conti
 > 2. [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 > 3. [Better Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments)
 > 4. [Todo Tree](https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree)
+> 5. [Editor Config for VS Code](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 * [Git](https://git-scm.com/downloads)
 >A version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
 * [Node.js](https://nodejs.org/en/) v20.11.0+ supported.
