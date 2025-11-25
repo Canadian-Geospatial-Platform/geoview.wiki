@@ -80,6 +80,23 @@ To prevent line ending issues, configure Git to disable automatic line ending co
 git config core.autocrlf false
 ```
 
+## VS Code Configuration
+
+### JSON Formatting with Prettier
+
+To ensure consistent JSON formatting, configure VS Code to use Prettier as the default formatter for JSON files.
+
+Add to your VS Code settings (`.vscode/settings.json` or user settings):
+
+```json
+"[json]": {
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
+},
+"[jsonc]": {
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
+}
+```
+
 ## Meta Documentation
 We are using [jsdoc](https://jsdoc.app/) notation for documenting the viewer library.
 
