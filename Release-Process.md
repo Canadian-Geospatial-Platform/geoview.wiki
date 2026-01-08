@@ -30,14 +30,8 @@ git tag vX.Y.Z
 git push upstream vX.Y.Z
 ```
 
-## 5. Push to the upstream remote main branch (disable security):
-```
-git push upstream develop:main --force
-```
-
-## 6. Set back security branch
-
 ### Summary:
 - Always tag from a clean, up-to-date develop branch.
+- Always update main upstream to latest tag.
 - Use semantic versioning for your tag name (e.g., v1.2.0).
 
