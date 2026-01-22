@@ -53,7 +53,7 @@ git push upstream hotfix/issue-id
 
 ## 6. Open a Pull Request
 
-- Open a PR from `hotfix/issue-id` → `main`
+- Open a PR upstream from `hotfix/issue-id` → `main`
 - Ensure CI checks pass
 - Obtain required approvals
 - Merge using **merge commit** (do not squash)
