@@ -76,7 +76,7 @@ git push upstream vX.Y.Z
 ```
 git checkout develop
 git pull upstream develop
-git merge hotfix-branch
+git merge upstream/hotfix-branch
 git push upstream develop
 ```
 
