@@ -2,6 +2,7 @@
 
 - __Make sure packages version number are updated__
 - __Make sure documentation has been updated (use CoPilot)__
+- __Make a build and add it to release demo pages__
 
 ## 1. Fetch the latest changes from upstream:
 ```
