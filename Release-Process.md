@@ -3,7 +3,7 @@
 - __Make sure packages version number are updated__
 - __Make sure documentation has been updated (use CoPilot)__
 - __Make a build and add it to release demo pages__
-- __Run type workflow and add the folder structure to release sources__
+- __Run type workflow, merge PR and add the folder structure to release sources__
 
 ## 1. Fetch the latest changes from upstream:
 ```
