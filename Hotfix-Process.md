@@ -14,8 +14,6 @@ Before starting:
 - **Make sure documentation has been updated (use CoPilot)**
 - **Ensure the fix is minimal and production-safe**
 
-__Make sure packages version number are updated__
-
 ---
 
 ## 1. Fetch the latest changes from upstream
