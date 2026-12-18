@@ -1,3 +1,10 @@
+# Release Process
+
+The release process now lives in the repository: [Release Workflow](https://canadian-geospatial-platform.github.io/geoview/#/maintainers/release-workflow).
+Start with its **Release Checklist**; the phases below it give the details.
+
+# Deprecated 2026-12-18
+
 # Typical sequence to tag upstream develop branch for a new release:
 
 - __Make sure packages version number are updated__
